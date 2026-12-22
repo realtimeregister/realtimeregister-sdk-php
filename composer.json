@@ -29,6 +29,9 @@
         "guzzlehttp/psr7": "^2.0 || ^3.0",
         "psr/simple-cache": "^2.0 || ^3.0"
     },
+    "conflict": {
+        "realtimeregister/realtimeregister-php": "*"
+    },
     "autoload": {
         "psr-4": { "RealtimeRegister\\" : "lib/" }
     },

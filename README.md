@@ -9,13 +9,14 @@ certificates, contacts and the rest of it. PHP 8.3 or later.
 > <https://github.com/realtimeregister/realtimeregister-php>; it stays on Packagist, and this
 > package does not replace it in place. This one is its successor, with its own interface: the
 > [migration guide](https://realtimeregister.com/docs/api/clients/php-migration/) maps the one
-> onto the other.
+> onto the other. The two cannot be installed together: both define classes such as
+> `RealtimeRegister\Api\DomainsApi`, so Composer refuses this package next to the other one.
 
 ## Installation
 
 > **Beta.** This is a 0.x version: its surface can still change from one minor version to the
 > next. Pin the minor: composer records a caret constraint, which below 1.0 stops at the next
-> minor, so `^0.1.0` takes patch releases only.
+> minor, so `^0.1.1` takes patch releases only.
 
 From [Packagist](https://packagist.org/packages/realtimeregister/realtimeregister):
 

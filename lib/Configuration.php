@@ -15,7 +15,7 @@ final class Configuration
 {
     private string $authorization;
 
-    private string $userAgent = 'rtr-php/0.1.0';
+    private string $userAgent = 'rtr-php/0.1.1';
 
     private bool $debug = false;
 
