@@ -1,0 +1,456 @@
+<?php
+/**
+ * Realtime Register api client for php - api version 2.18.0.
+ *
+ * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
+ */
+
+namespace RealtimeRegister\Model;
+
+use InvalidArgumentException;
+use ReturnTypeWillChange;
+use RealtimeRegister\ObjectSerializer;
+
+/**
+ * A notification that the renewal price of a premium domain changed
+ */
+class PremiumDomainChangePriceNotification extends DomainNotification
+{
+    /** @internal the property whose value names the subtype, read by the deserializer */
+    public const DISCRIMINATOR = null;
+
+    /** @internal the model each value of DISCRIMINATOR maps to, read by the deserializer */
+    public const DISCRIMINATOR_MAPPING = [];
+
+    /**
+     * The original name of the model.
+     *
+     * @var string
+     */
+    protected static string $openAPIModelName = 'PremiumDomainChangePriceNotification';
+
+    /**
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var array<string, string>
+     */
+    protected static array $openAPITypes = [
+        'price' => 'int',
+        'currency' => 'string'
+    ];
+
+    /**
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var array<string, string|null>
+     */
+    protected static array $openAPIFormats = [
+        'price' => 'int64',
+        'currency' => null
+    ];
+
+    /**
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var array<string, bool>
+     */
+    protected static array $openAPINullables = [
+        'price' => false,
+        'currency' => false
+    ];
+
+    /**
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var array<string, bool>
+     */
+    protected array $openAPINullablesSetToNull = [];
+
+    /**
+     * {@inheritdoc}
+     *
+     * @internal
+     */
+    public static function openAPITypes(): array
+    {
+        return self::$openAPITypes + parent::openAPITypes();
+    }
+
+    /**
+     * {@inheritdoc}
+     *
+     * @internal
+     */
+    public static function openAPIFormats(): array
+    {
+        return self::$openAPIFormats + parent::openAPIFormats();
+    }
+
+    /**
+     * Array of nullable properties
+     *
+     * @return array<string, bool>
+     */
+    protected static function openAPINullables(): array
+    {
+        return self::$openAPINullables + parent::openAPINullables();
+    }
+
+    /**
+     * Array of nullable field names deliberately set to null
+     *
+     * @return array<string, bool>
+     */
+    private function getOpenAPINullablesSetToNull(): array
+    {
+        return $this->openAPINullablesSetToNull;
+    }
+
+    /**
+     * Setter - Array of nullable field names deliberately set to null
+     *
+     * @param array<string, bool> $openAPINullablesSetToNull
+     */
+    private function setOpenAPINullablesSetToNull(array $openAPINullablesSetToNull): void
+    {
+        $this->openAPINullablesSetToNull = $openAPINullablesSetToNull;
+    }
+
+    /**
+     * The properties the api always sends: required, and not nullable.
+     *
+     * @var string[]
+     */
+    protected static array $openAPIRequired = [
+        'price',
+    ];
+
+    /**
+     * The properties the api always sends, the inherited ones included.
+     *
+     * @return string[]
+     */
+    protected static function openAPIRequired(): array
+    {
+        return array_values(array_unique(array_merge(parent::openAPIRequired(), self::$openAPIRequired)));
+    }
+
+    /**
+     * The properties the api always sends that this model holds no value for, by wire name:
+     * what a read refuses (ObjectSerializer::deserialize).
+     *
+     * @internal
+     *
+     * @return string[]
+     */
+    public function listMissingRequired(): array
+    {
+        $missing = [];
+        foreach (static::openAPIRequired() as $property) {
+            if (($this->container[$property] ?? null) === null) {
+                $missing[] = static::attributeMap()[$property];
+            }
+        }
+        return $missing;
+    }
+
+    /**
+     * {@inheritdoc}
+     *
+     * @internal
+     */
+    public static function isNullable(string $property): bool
+    {
+        return self::openAPINullables()[$property] ?? false;
+    }
+
+    /**
+     * {@inheritdoc}
+     *
+     * @internal
+     */
+    public function isNullableSetToNull(string $property): bool
+    {
+        return in_array($property, $this->getOpenAPINullablesSetToNull(), true);
+    }
+
+    /**
+     * Array of attributes where the key is the local name,
+     * and the value is the original name
+     *
+     * @var array<string, string>
+     */
+    protected static array $attributeMap = [
+        'price' => 'price',
+        'currency' => 'currency'
+    ];
+
+    /**
+     * Array of attributes to setter functions (for deserialization of responses)
+     *
+     * @var array<string, string>
+     */
+    protected static array $setters = [
+        'price' => 'setPrice',
+        'currency' => 'setCurrency'
+    ];
+
+    /**
+     * Array of attributes to getter functions (for serialization of requests)
+     *
+     * @var array<string, string>
+     */
+    protected static array $getters = [
+        'price' => 'getPrice',
+        'currency' => 'getCurrency'
+    ];
+
+    /**
+     * {@inheritdoc}
+     *
+     * @internal
+     */
+    public static function attributeMap(): array
+    {
+        return parent::attributeMap() + self::$attributeMap;
+    }
+
+    /**
+     * {@inheritdoc}
+     *
+     * @internal
+     */
+    public static function setters(): array
+    {
+        return parent::setters() + self::$setters;
+    }
+
+    /**
+     * {@inheritdoc}
+     *
+     * @internal
+     */
+    public static function getters(): array
+    {
+        return parent::getters() + self::$getters;
+    }
+
+    /**
+     * {@inheritdoc}
+     *
+     * @internal
+     */
+    public function getModelName(): string
+    {
+        return self::$openAPIModelName;
+    }
+
+
+
+    /**
+     * Pass what to set by name - `new PremiumDomainChangePriceNotification(id: ...)` - and leave out what
+     * stays unset: a property left unset is not sent, a getter of an unset one returns null
+     * (or, for one the api always sends, throws a LogicException). Each value goes through
+     * its setter, which checks it.
+     *
+     * @param int|null $id The ID of the notification
+     * @param \DateTimeInterface|null $fireDate The date the notification was fired
+     * @param \DateTimeInterface|null $readDate The date the notification was read
+     * @param \DateTimeInterface|null $acknowledgeDate The date the notification was acknowledged
+     * @param \DateTimeInterface|null $deliveryDate The date the notification was delivered (via webhook)
+     * @param string|null $message The message of the notification
+     * @param string|null $reason The reason of the notification
+     * @param string|null $customer The customer the notification belongs to
+     * @param int|null $process The ID of the process the notification was triggered from
+     * @param \RealtimeRegister\Model\NotificationPayload|null $payload The payload of the notification. Its type depends on the eventType; the schema of an event type narrows it down to that type.
+     * @param string|null $eventType The event type of the notification, which determines its notification type and payload
+     * @param string|null $statusDetail Status detail of the subject at the time of the event
+     * @param string|null $notificationType The notification type
+     * @param bool|null $isAsync Flag indicating if the notification relates to an asynchronous event. An asynchronous event is any event which was not immediately completed or an event triggered by the system.
+     * @param string|null $processIdentifier The process identifier (i.e. domain name, host name, contact handle)
+     * @param string|null $processType The process type (i.e. domain, host, contact)
+     * @param string|null $domainName The domain name; use processIdentifier instead
+     * @param string|null $subjectStatus The status of the domain at the time of the event, one of: `OK`, `PENDING`, `COMPLETED`, `FAILED`, `CANCELLED`, `FOA_REQUIRED`, `PREMIUM-CHANGE`
+     * @param int|null $price The new renewal price of the domain, in cents
+     * @param string|null $currency The currency of the price
+     */
+    public function __construct(
+        ?int $id = null,
+        ?\DateTimeInterface $fireDate = null,
+        ?\DateTimeInterface $readDate = null,
+        ?\DateTimeInterface $acknowledgeDate = null,
+        ?\DateTimeInterface $deliveryDate = null,
+        ?string $message = null,
+        ?string $reason = null,
+        ?string $customer = null,
+        ?int $process = null,
+        ?\RealtimeRegister\Model\NotificationPayload $payload = null,
+        ?string $eventType = null,
+        ?string $statusDetail = null,
+        ?string $notificationType = null,
+        ?bool $isAsync = null,
+        ?string $processIdentifier = null,
+        ?string $processType = null,
+        ?string $domainName = null,
+        ?string $subjectStatus = null,
+        ?int $price = null,
+        ?string $currency = null,
+    ) {
+        parent::__construct();
+        // a property the caller did not set stays unset - never the spec's `default`, which
+        // is what the api applies to a property it is not sent; the setter's doc names it
+        $this->container['price'] ??= null;
+        $this->container['currency'] ??= null;
+        if ($id !== null) {
+            $this->setId($id);
+        }
+        if ($fireDate !== null) {
+            $this->setFireDate($fireDate);
+        }
+        if ($readDate !== null) {
+            $this->setReadDate($readDate);
+        }
+        if ($acknowledgeDate !== null) {
+            $this->setAcknowledgeDate($acknowledgeDate);
+        }
+        if ($deliveryDate !== null) {
+            $this->setDeliveryDate($deliveryDate);
+        }
+        if ($message !== null) {
+            $this->setMessage($message);
+        }
+        if ($reason !== null) {
+            $this->setReason($reason);
+        }
+        if ($customer !== null) {
+            $this->setCustomer($customer);
+        }
+        if ($process !== null) {
+            $this->setProcess($process);
+        }
+        if ($payload !== null) {
+            $this->setPayload($payload);
+        }
+        if ($eventType !== null) {
+            $this->setEventType($eventType);
+        }
+        if ($statusDetail !== null) {
+            $this->setStatusDetail($statusDetail);
+        }
+        if ($notificationType !== null) {
+            $this->setNotificationType($notificationType);
+        }
+        if ($isAsync !== null) {
+            $this->setIsAsync($isAsync);
+        }
+        if ($processIdentifier !== null) {
+            $this->setProcessIdentifier($processIdentifier);
+        }
+        if ($processType !== null) {
+            $this->setProcessType($processType);
+        }
+        if ($domainName !== null) {
+            $this->setDomainName($domainName);
+        }
+        if ($subjectStatus !== null) {
+            $this->setSubjectStatus($subjectStatus);
+        }
+        if ($price !== null) {
+            $this->setPrice($price);
+        }
+        if ($currency !== null) {
+            $this->setCurrency($currency);
+        }
+    }
+
+
+    /**
+     * The new renewal price of the domain, in cents
+     *
+     * @return int
+     * @throws \LogicException when the model holds no price, which only a model built
+     *         without it can lack
+     */
+    public function getPrice(): int
+    {
+        
+        return $this->container['price'] ?? throw new \LogicException(sprintf('this %s holds no price, which it requires', static::$openAPIModelName));
+        
+        
+    }
+
+    /**
+     * Sets price.
+     *
+     * @param int $price The new renewal price of the domain, in cents
+     *
+     * @return $this
+     */
+    public function setPrice(int $price): static
+    {
+        if ($price === null) {
+            throw new InvalidArgumentException('price of ' . static::$openAPIModelName . ' cannot be null');
+        }
+        $this->container['price'] = $price;
+
+        return $this;
+    }
+
+    /**
+     * The currency of the price
+     *
+     * @return string|null
+     */
+    public function getCurrency(): ?string
+    {
+        
+        return $this->container['currency'];
+        
+    }
+
+    /**
+     * Sets currency; null unsets it, and it is not sent.
+     *
+     * @param string|null $currency The currency of the price
+     *
+     * @return $this
+     */
+    public function setCurrency(?string $currency): static
+    {
+        if ($currency === null) {
+            // unset: left out of what is sent
+            $this->container['currency'] = null;
+            return $this;
+        }
+        $this->container['currency'] = $currency;
+
+        return $this;
+    }
+    /**
+     * Serializes the object to a value that can be serialized natively by json_encode().
+     * @link https://www.php.net/manual/en/jsonserializable.jsonserialize.php
+     *
+     * @return mixed Returns data which can be serialized by json_encode(), which is a value
+     * of any type other than a resource.
+     */
+    #[ReturnTypeWillChange]
+    public function jsonSerialize(): mixed
+    {
+       return ObjectSerializer::sanitizeForSerialization($this);
+    }
+
+    /**
+     * Gets the string presentation of the object
+     *
+     * @return string
+     */
+    public function __toString(): string
+    {
+        return json_encode(
+            ObjectSerializer::sanitizeForSerialization($this),
+            JSON_PRETTY_PRINT
+        );
+    }
+}
+
+

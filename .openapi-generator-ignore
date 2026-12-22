@@ -1,0 +1,23 @@
+# Hand-managed (survives generation): files the generator would emit that this
+# repository does not want.
+# 222 `// TODO: implement` stubs the other eight clients do not ship either. Nothing in
+# CI, the docs or the harness runs them; phpunit.xml.dist goes with them, being the
+# configuration for a suite that no longer exists; composer.mustache drops the
+# autoload-dev entry that pointed at it.
+tests/*
+tests/**
+phpunit.xml.dist
+git_push.sh
+.travis.yml
+.phplint.yml
+# Unused by this api: no form parameters, no oneOf/anyOf schemas. The fixer configuration
+# belongs to a tool this package does not use.
+lib/FormDataProcessor.php
+lib/Model/OneOfInterface.php
+lib/Model/AnyOfInterface.php
+.php-cs-fixer.dist.php
+# Hand-written, for the public repository this client is mirrored to: its release workflow
+# and its contributing note. No generator may write there, nor add a workflow of its own.
+.github/*
+.github/**
+CONTRIBUTING.md
