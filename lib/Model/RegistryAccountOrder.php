@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -33,6 +33,10 @@ enum RegistryAccountOrder: string
     case SEND_ERRP_NOTIFICATIONS = 'sendErrpNotifications';
     /** By sendErrpNotifications, descending. */
     case SEND_ERRP_NOTIFICATIONS_DESC = '-sendErrpNotifications';
+    /** By showRdapReseller, ascending. */
+    case SHOW_RDAP_RESELLER = 'showRdapReseller';
+    /** By showRdapReseller, descending. */
+    case SHOW_RDAP_RESELLER_DESC = '-showRdapReseller';
     /** By ianaId, ascending. */
     case IANA_ID = 'ianaId';
     /** By ianaId, descending. */

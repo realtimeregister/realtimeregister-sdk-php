@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -1721,6 +1721,7 @@ class ProvidersApi
      * | loginName                        | String              | ✓        |
      * | sendWdrpNotifications            | Boolean             | ✓        |
      * | sendErrpNotifications            | Boolean             | ✓        |
+     * | showRdapReseller                 | Boolean             | ✓        |
      * | ianaId                           | Integer             | ✓        |
      * | registrarIdentifier              | String              | ✓        |
      * | registrarSignature               | String              | ✓        |

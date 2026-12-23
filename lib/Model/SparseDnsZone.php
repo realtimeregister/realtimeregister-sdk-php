@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -382,12 +382,12 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
      * @param \RealtimeRegister\Model\KeyData[]|null $keyData DNSSEC key data for the zone
      * @param bool|null $dnssec Whether or not the zone is signed with DNSSEC
      * @param bool|null $managed Whether or not the zone is managed through the domain
-     * @param string|null $hostMaster The email address of the hostmaster
-     * @param int|null $refresh The time when the slave will try to refresh the zone from the master, in seconds
-     * @param int|null $retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
-     * @param int|null $expire Indicates when the zone data is no longer authoritative, in seconds
-     * @param int|null $ttl The duration that the record may be cached, in seconds
-     * @param \RealtimeRegister\Model\DnsRecord[]|null $defaultRecords The default DNS records of the zone
+     * @param string|null $hostMaster The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
+     * @param int|null $refresh The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
+     * @param int|null $retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
+     * @param int|null $expire Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
+     * @param int|null $ttl The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
+     * @param \RealtimeRegister\Model\DnsRecord[]|null $defaultRecords The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
      * @param \RealtimeRegister\Model\DnsRecord[]|null $records The DNS records of the zone
      */
     public function __construct(
@@ -922,7 +922,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * The email address of the hostmaster
+     * The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
      *
      * @return string|null
      */
@@ -936,7 +936,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     /**
      * Sets hostMaster; null unsets it, and it is not sent.
      *
-     * @param string|null $hostMaster The email address of the hostmaster
+     * @param string|null $hostMaster The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */
@@ -953,7 +953,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * The time when the slave will try to refresh the zone from the master, in seconds
+     * The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return int|null
      */
@@ -967,7 +967,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     /**
      * Sets refresh; null unsets it, and it is not sent.
      *
-     * @param int|null $refresh The time when the slave will try to refresh the zone from the master, in seconds
+     * @param int|null $refresh The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */
@@ -984,7 +984,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
+     * The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return int|null
      */
@@ -998,7 +998,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     /**
      * Sets retry; null unsets it, and it is not sent.
      *
-     * @param int|null $retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
+     * @param int|null $retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */
@@ -1015,7 +1015,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * Indicates when the zone data is no longer authoritative, in seconds
+     * Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return int|null
      */
@@ -1029,7 +1029,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     /**
      * Sets expire; null unsets it, and it is not sent.
      *
-     * @param int|null $expire Indicates when the zone data is no longer authoritative, in seconds
+     * @param int|null $expire Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */
@@ -1046,7 +1046,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * The duration that the record may be cached, in seconds
+     * The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return int|null
      */
@@ -1060,7 +1060,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     /**
      * Sets ttl; null unsets it, and it is not sent.
      *
-     * @param int|null $ttl The duration that the record may be cached, in seconds
+     * @param int|null $ttl The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */
@@ -1077,7 +1077,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * The default DNS records of the zone
+     * The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
      *
      * @return \RealtimeRegister\Model\DnsRecord[]|null
      */
@@ -1091,7 +1091,7 @@ class SparseDnsZone implements ModelInterface, JsonSerializable
     /**
      * Sets defaultRecords; null unsets it, and it is not sent.
      *
-     * @param \RealtimeRegister\Model\DnsRecord[]|null $defaultRecords The default DNS records of the zone
+     * @param \RealtimeRegister\Model\DnsRecord[]|null $defaultRecords The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */

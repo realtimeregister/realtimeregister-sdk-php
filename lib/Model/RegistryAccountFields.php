@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -21,6 +21,8 @@ enum RegistryAccountFields: string
     case SEND_WDRP_NOTIFICATIONS = 'sendWdrpNotifications';
     /** `sendErrpNotifications`. */
     case SEND_ERRP_NOTIFICATIONS = 'sendErrpNotifications';
+    /** `showRdapReseller`. */
+    case SHOW_RDAP_RESELLER = 'showRdapReseller';
     /** `tlds`. */
     case TLDS = 'tlds';
     /** `ianaId`. */

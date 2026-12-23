@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -169,7 +169,6 @@ class ContactInfo implements ModelInterface, JsonSerializable
      */
     protected static array $openAPIRequired = [
         'id',
-        'authcode',
     ];
 
     /**
@@ -366,7 +365,7 @@ class ContactInfo implements ModelInterface, JsonSerializable
      * @param \RealtimeRegister\Model\ContactInfo|null $internationalizedPostalInfo The internationalized postal info, when the contact itself is localized
      * @param \RealtimeRegister\Model\ContactStatus[]|null $status The status of the contact
      * @param string|null $id Registry contact id
-     * @param string|null $authcode Registry contact auth code
+     * @param string|null $authcode Registry contact auth code, when the registry has one
      * @param string|null $registrar Registrar of contact
      */
     public function __construct(
@@ -928,31 +927,30 @@ class ContactInfo implements ModelInterface, JsonSerializable
     }
 
     /**
-     * Registry contact auth code
+     * Registry contact auth code, when the registry has one
      *
-     * @return string
-     * @throws \LogicException when the model holds no authcode, which only a model built
-     *         without it can lack
+     * @return string|null
      */
-    public function getAuthcode(): string
+    public function getAuthcode(): ?string
     {
         
-        return $this->container['authcode'] ?? throw new \LogicException(sprintf('this %s holds no authcode, which it requires', static::$openAPIModelName));
-        
+        return $this->container['authcode'];
         
     }
 
     /**
-     * Sets authcode.
+     * Sets authcode; null unsets it, and it is not sent.
      *
-     * @param string $authcode Registry contact auth code
+     * @param string|null $authcode Registry contact auth code, when the registry has one
      *
      * @return $this
      */
-    public function setAuthcode(string $authcode): static
+    public function setAuthcode(?string $authcode): static
     {
         if ($authcode === null) {
-            throw new InvalidArgumentException('authcode of ' . static::$openAPIModelName . ' cannot be null');
+            // unset: left out of what is sent
+            $this->container['authcode'] = null;
+            return $this;
         }
         $this->container['authcode'] = $authcode;
 

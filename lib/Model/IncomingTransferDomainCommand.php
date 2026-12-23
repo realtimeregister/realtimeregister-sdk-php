@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -722,8 +722,8 @@ class IncomingTransferDomainCommand implements ModelInterface, JsonSerializable
             $this->container['period'] = null;
             return $this;
         }
-        if (($period < 1)) {
-            throw new InvalidArgumentException('invalid value for $period of IncomingTransferDomainCommand, must be bigger than or equal to 1.');
+        if (($period < 0)) {
+            throw new InvalidArgumentException('invalid value for $period of IncomingTransferDomainCommand, must be bigger than or equal to 0.');
         }
 
         $this->container['period'] = $period;

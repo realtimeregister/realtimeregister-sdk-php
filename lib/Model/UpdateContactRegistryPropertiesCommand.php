@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -120,7 +120,6 @@ class UpdateContactRegistryPropertiesCommand implements ModelInterface, JsonSeri
      * @var string[]
      */
     protected static array $openAPIRequired = [
-        'properties',
     ];
 
     /**
@@ -254,7 +253,7 @@ class UpdateContactRegistryPropertiesCommand implements ModelInterface, JsonSeri
      * (or, for one the api always sends, throws a LogicException). Each value goes through
      * its setter, which checks it.
      *
-     * @param array<string, mixed>|object|null $properties Contact registry properties, map of property name and property value
+     * @param array<string, mixed>|object|null $properties Contact registry properties, map of property name and property value. Existing properties that are not in the map are removed, all of them when it is empty or omitted
      */
     public function __construct(
         array|object|null $properties = null,
@@ -269,31 +268,30 @@ class UpdateContactRegistryPropertiesCommand implements ModelInterface, JsonSeri
 
 
     /**
-     * Contact registry properties, map of property name and property value
+     * Contact registry properties, map of property name and property value. Existing properties that are not in the map are removed, all of them when it is empty or omitted
      *
-     * @return array<string, mixed>|object
-     * @throws \LogicException when the model holds no properties, which only a model built
-     *         without it can lack
+     * @return array<string, mixed>|object|null
      */
-    public function getProperties(): array|object
+    public function getProperties(): array|object|null
     {
         
-        return $this->container['properties'] ?? throw new \LogicException(sprintf('this %s holds no properties, which it requires', static::$openAPIModelName));
-        
+        return $this->container['properties'];
         
     }
 
     /**
-     * Sets properties.
+     * Sets properties; null unsets it, and it is not sent.
      *
-     * @param array<string, mixed>|object $properties Contact registry properties, map of property name and property value
+     * @param array<string, mixed>|object|null $properties Contact registry properties, map of property name and property value. Existing properties that are not in the map are removed, all of them when it is empty or omitted
      *
      * @return $this
      */
     public function setProperties(array|object|null $properties): static
     {
         if ($properties === null) {
-            throw new InvalidArgumentException('properties of ' . static::$openAPIModelName . ' cannot be null');
+            // unset: left out of what is sent
+            $this->container['properties'] = null;
+            return $this;
         }
         $this->container['properties'] = $properties;
 

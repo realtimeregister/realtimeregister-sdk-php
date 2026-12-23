@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -36,7 +36,8 @@ class ValidateContactCommand implements ModelInterface, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'categories' => 'string[]'
+        'categories' => 'string[]',
+        'verifications' => '\RealtimeRegister\Model\ValidateContactVerificationCommand[]'
     ];
 
     /**
@@ -45,7 +46,8 @@ class ValidateContactCommand implements ModelInterface, JsonSerializable
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'categories' => null
+        'categories' => null,
+        'verifications' => null
     ];
 
     /**
@@ -54,7 +56,8 @@ class ValidateContactCommand implements ModelInterface, JsonSerializable
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'categories' => false
+        'categories' => false,
+        'verifications' => false
     ];
 
     /**
@@ -178,7 +181,8 @@ class ValidateContactCommand implements ModelInterface, JsonSerializable
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'categories' => 'categories'
+        'categories' => 'categories',
+        'verifications' => 'verifications'
     ];
 
     /**
@@ -187,7 +191,8 @@ class ValidateContactCommand implements ModelInterface, JsonSerializable
      * @var array<string, string>
      */
     protected static array $setters = [
-        'categories' => 'setCategories'
+        'categories' => 'setCategories',
+        'verifications' => 'setVerifications'
     ];
 
     /**
@@ -196,7 +201,8 @@ class ValidateContactCommand implements ModelInterface, JsonSerializable
      * @var array<string, string>
      */
     protected static array $getters = [
-        'categories' => 'getCategories'
+        'categories' => 'getCategories',
+        'verifications' => 'getVerifications'
     ];
 
     /**
@@ -254,15 +260,21 @@ class ValidateContactCommand implements ModelInterface, JsonSerializable
      * its setter, which checks it.
      *
      * @param string[]|null $categories List of categories to validate, may be omitted when verifications are given
+     * @param \RealtimeRegister\Model\ValidateContactVerificationCommand[]|null $verifications List of verifications to request, may be omitted when categories are given
      */
     public function __construct(
         ?array $categories = null,
+        ?array $verifications = null,
     ) {
         // a property the caller did not set stays unset - never the spec's `default`, which
         // is what the api applies to a property it is not sent; the setter's doc names it
         $this->container['categories'] ??= null;
+        $this->container['verifications'] ??= null;
         if ($categories !== null) {
             $this->setCategories($categories);
+        }
+        if ($verifications !== null) {
+            $this->setVerifications($verifications);
         }
     }
 
@@ -297,6 +309,37 @@ class ValidateContactCommand implements ModelInterface, JsonSerializable
             throw new InvalidArgumentException('invalid value for $categories of ValidateContactCommand, number of items must be less than or equal to 255.');
         }
         $this->container['categories'] = $categories;
+
+        return $this;
+    }
+
+    /**
+     * List of verifications to request, may be omitted when categories are given
+     *
+     * @return \RealtimeRegister\Model\ValidateContactVerificationCommand[]|null
+     */
+    public function getVerifications(): ?array
+    {
+        
+        return $this->container['verifications'];
+        
+    }
+
+    /**
+     * Sets verifications; null unsets it, and it is not sent.
+     *
+     * @param \RealtimeRegister\Model\ValidateContactVerificationCommand[]|null $verifications List of verifications to request, may be omitted when categories are given
+     *
+     * @return $this
+     */
+    public function setVerifications(?array $verifications): static
+    {
+        if ($verifications === null) {
+            // unset: left out of what is sent
+            $this->container['verifications'] = null;
+            return $this;
+        }
+        $this->container['verifications'] = $verifications;
 
         return $this;
     }

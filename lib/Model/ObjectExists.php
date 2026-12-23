@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -36,7 +36,8 @@ class ObjectExists extends SrsError
      */
     protected static array $openAPITypes = [
         'objectType' => 'string',
-        'identifier' => 'string'
+        'identifier' => 'string',
+        'processId' => 'int'
     ];
 
     /**
@@ -46,7 +47,8 @@ class ObjectExists extends SrsError
      */
     protected static array $openAPIFormats = [
         'objectType' => null,
-        'identifier' => null
+        'identifier' => null,
+        'processId' => 'int64'
     ];
 
     /**
@@ -56,7 +58,8 @@ class ObjectExists extends SrsError
      */
     protected static array $openAPINullables = [
         'objectType' => false,
-        'identifier' => false
+        'identifier' => false,
+        'processId' => false
     ];
 
     /**
@@ -183,7 +186,8 @@ class ObjectExists extends SrsError
      */
     protected static array $attributeMap = [
         'objectType' => 'objectType',
-        'identifier' => 'identifier'
+        'identifier' => 'identifier',
+        'processId' => 'processId'
     ];
 
     /**
@@ -193,7 +197,8 @@ class ObjectExists extends SrsError
      */
     protected static array $setters = [
         'objectType' => 'setObjectType',
-        'identifier' => 'setIdentifier'
+        'identifier' => 'setIdentifier',
+        'processId' => 'setProcessId'
     ];
 
     /**
@@ -203,7 +208,8 @@ class ObjectExists extends SrsError
      */
     protected static array $getters = [
         'objectType' => 'getObjectType',
-        'identifier' => 'getIdentifier'
+        'identifier' => 'getIdentifier',
+        'processId' => 'getProcessId'
     ];
 
     /**
@@ -258,18 +264,21 @@ class ObjectExists extends SrsError
      * @param string|null $message The textual error message
      * @param string|null $objectType The type of object that already exist
      * @param string|null $identifier The identifier of the object that already exist
+     * @param int|null $processId The id of the conflicting process, when the existing object is a process of the same customer
      */
     public function __construct(
         ?string $type = null,
         ?string $message = null,
         ?string $objectType = null,
         ?string $identifier = null,
+        ?int $processId = null,
     ) {
         parent::__construct();
         // a property the caller did not set stays unset - never the spec's `default`, which
         // is what the api applies to a property it is not sent; the setter's doc names it
         $this->container['objectType'] ??= null;
         $this->container['identifier'] ??= null;
+        $this->container['processId'] ??= null;
         if ($type !== null) {
             $this->setType($type);
         }
@@ -281,6 +290,9 @@ class ObjectExists extends SrsError
         }
         if ($identifier !== null) {
             $this->setIdentifier($identifier);
+        }
+        if ($processId !== null) {
+            $this->setProcessId($processId);
         }
     }
 
@@ -345,6 +357,37 @@ class ObjectExists extends SrsError
             throw new InvalidArgumentException('identifier of ' . static::$openAPIModelName . ' cannot be null');
         }
         $this->container['identifier'] = $identifier;
+
+        return $this;
+    }
+
+    /**
+     * The id of the conflicting process, when the existing object is a process of the same customer
+     *
+     * @return int|null
+     */
+    public function getProcessId(): ?int
+    {
+        
+        return $this->container['processId'];
+        
+    }
+
+    /**
+     * Sets processId; null unsets it, and it is not sent.
+     *
+     * @param int|null $processId The id of the conflicting process, when the existing object is a process of the same customer
+     *
+     * @return $this
+     */
+    public function setProcessId(?int $processId): static
+    {
+        if ($processId === null) {
+            // unset: left out of what is sent
+            $this->container['processId'] = null;
+            return $this;
+        }
+        $this->container['processId'] = $processId;
 
         return $this;
     }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -184,12 +184,6 @@ class DnsZone implements ModelInterface, JsonSerializable
         'service',
         'dnssec',
         'managed',
-        'hostMaster',
-        'refresh',
-        'retry',
-        'expire',
-        'ttl',
-        'defaultRecords',
     ];
 
     /**
@@ -393,12 +387,12 @@ class DnsZone implements ModelInterface, JsonSerializable
      * @param \RealtimeRegister\Model\KeyData[]|null $keyData DNSSEC key data for the zone
      * @param bool|null $dnssec Whether or not the zone is signed with DNSSEC
      * @param bool|null $managed Whether or not the zone is managed through the domain
-     * @param string|null $hostMaster The email address of the hostmaster
-     * @param int|null $refresh The time when the slave will try to refresh the zone from the master, in seconds
-     * @param int|null $retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
-     * @param int|null $expire Indicates when the zone data is no longer authoritative, in seconds
-     * @param int|null $ttl The duration that the record may be cached, in seconds
-     * @param \RealtimeRegister\Model\DnsRecord[]|null $defaultRecords The default DNS records of the zone
+     * @param string|null $hostMaster The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
+     * @param int|null $refresh The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
+     * @param int|null $retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
+     * @param int|null $expire Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
+     * @param int|null $ttl The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
+     * @param \RealtimeRegister\Model\DnsRecord[]|null $defaultRecords The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
      * @param \RealtimeRegister\Model\DnsRecord[]|null $records The DNS records of the zone
      */
     public function __construct(
@@ -940,31 +934,30 @@ class DnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * The email address of the hostmaster
+     * The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
      *
-     * @return string
-     * @throws \LogicException when the model holds no hostMaster, which only a model built
-     *         without it can lack
+     * @return string|null
      */
-    public function getHostMaster(): string
+    public function getHostMaster(): ?string
     {
         
-        return $this->container['hostMaster'] ?? throw new \LogicException(sprintf('this %s holds no hostMaster, which it requires', static::$openAPIModelName));
-        
+        return $this->container['hostMaster'];
         
     }
 
     /**
-     * Sets hostMaster.
+     * Sets hostMaster; null unsets it, and it is not sent.
      *
-     * @param string $hostMaster The email address of the hostmaster
+     * @param string|null $hostMaster The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */
-    public function setHostMaster(string $hostMaster): static
+    public function setHostMaster(?string $hostMaster): static
     {
         if ($hostMaster === null) {
-            throw new InvalidArgumentException('hostMaster of ' . static::$openAPIModelName . ' cannot be null');
+            // unset: left out of what is sent
+            $this->container['hostMaster'] = null;
+            return $this;
         }
         $this->container['hostMaster'] = $hostMaster;
 
@@ -972,31 +965,30 @@ class DnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * The time when the slave will try to refresh the zone from the master, in seconds
+     * The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
      *
-     * @return int
-     * @throws \LogicException when the model holds no refresh, which only a model built
-     *         without it can lack
+     * @return int|null
      */
-    public function getRefresh(): int
+    public function getRefresh(): ?int
     {
         
-        return $this->container['refresh'] ?? throw new \LogicException(sprintf('this %s holds no refresh, which it requires', static::$openAPIModelName));
-        
+        return $this->container['refresh'];
         
     }
 
     /**
-     * Sets refresh.
+     * Sets refresh; null unsets it, and it is not sent.
      *
-     * @param int $refresh The time when the slave will try to refresh the zone from the master, in seconds
+     * @param int|null $refresh The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */
-    public function setRefresh(int $refresh): static
+    public function setRefresh(?int $refresh): static
     {
         if ($refresh === null) {
-            throw new InvalidArgumentException('refresh of ' . static::$openAPIModelName . ' cannot be null');
+            // unset: left out of what is sent
+            $this->container['refresh'] = null;
+            return $this;
         }
         $this->container['refresh'] = $refresh;
 
@@ -1004,31 +996,30 @@ class DnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
+     * The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
      *
-     * @return int
-     * @throws \LogicException when the model holds no retry, which only a model built
-     *         without it can lack
+     * @return int|null
      */
-    public function getRetry(): int
+    public function getRetry(): ?int
     {
         
-        return $this->container['retry'] ?? throw new \LogicException(sprintf('this %s holds no retry, which it requires', static::$openAPIModelName));
-        
+        return $this->container['retry'];
         
     }
 
     /**
-     * Sets retry.
+     * Sets retry; null unsets it, and it is not sent.
      *
-     * @param int $retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
+     * @param int|null $retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */
-    public function setRetry(int $retry): static
+    public function setRetry(?int $retry): static
     {
         if ($retry === null) {
-            throw new InvalidArgumentException('retry of ' . static::$openAPIModelName . ' cannot be null');
+            // unset: left out of what is sent
+            $this->container['retry'] = null;
+            return $this;
         }
         $this->container['retry'] = $retry;
 
@@ -1036,31 +1027,30 @@ class DnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * Indicates when the zone data is no longer authoritative, in seconds
+     * Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
      *
-     * @return int
-     * @throws \LogicException when the model holds no expire, which only a model built
-     *         without it can lack
+     * @return int|null
      */
-    public function getExpire(): int
+    public function getExpire(): ?int
     {
         
-        return $this->container['expire'] ?? throw new \LogicException(sprintf('this %s holds no expire, which it requires', static::$openAPIModelName));
-        
+        return $this->container['expire'];
         
     }
 
     /**
-     * Sets expire.
+     * Sets expire; null unsets it, and it is not sent.
      *
-     * @param int $expire Indicates when the zone data is no longer authoritative, in seconds
+     * @param int|null $expire Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */
-    public function setExpire(int $expire): static
+    public function setExpire(?int $expire): static
     {
         if ($expire === null) {
-            throw new InvalidArgumentException('expire of ' . static::$openAPIModelName . ' cannot be null');
+            // unset: left out of what is sent
+            $this->container['expire'] = null;
+            return $this;
         }
         $this->container['expire'] = $expire;
 
@@ -1068,31 +1058,30 @@ class DnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * The duration that the record may be cached, in seconds
+     * The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
      *
-     * @return int
-     * @throws \LogicException when the model holds no ttl, which only a model built
-     *         without it can lack
+     * @return int|null
      */
-    public function getTtl(): int
+    public function getTtl(): ?int
     {
         
-        return $this->container['ttl'] ?? throw new \LogicException(sprintf('this %s holds no ttl, which it requires', static::$openAPIModelName));
-        
+        return $this->container['ttl'];
         
     }
 
     /**
-     * Sets ttl.
+     * Sets ttl; null unsets it, and it is not sent.
      *
-     * @param int $ttl The duration that the record may be cached, in seconds
+     * @param int|null $ttl The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */
-    public function setTtl(int $ttl): static
+    public function setTtl(?int $ttl): static
     {
         if ($ttl === null) {
-            throw new InvalidArgumentException('ttl of ' . static::$openAPIModelName . ' cannot be null');
+            // unset: left out of what is sent
+            $this->container['ttl'] = null;
+            return $this;
         }
         $this->container['ttl'] = $ttl;
 
@@ -1100,31 +1089,30 @@ class DnsZone implements ModelInterface, JsonSerializable
     }
 
     /**
-     * The default DNS records of the zone
+     * The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
      *
-     * @return \RealtimeRegister\Model\DnsRecord[]
-     * @throws \LogicException when the model holds no defaultRecords, which only a model built
-     *         without it can lack
+     * @return \RealtimeRegister\Model\DnsRecord[]|null
      */
-    public function getDefaultRecords(): array
+    public function getDefaultRecords(): ?array
     {
         
-        return $this->container['defaultRecords'] ?? throw new \LogicException(sprintf('this %s holds no defaultRecords, which it requires', static::$openAPIModelName));
-        
+        return $this->container['defaultRecords'];
         
     }
 
     /**
-     * Sets defaultRecords.
+     * Sets defaultRecords; null unsets it, and it is not sent.
      *
-     * @param \RealtimeRegister\Model\DnsRecord[] $defaultRecords The default DNS records of the zone
+     * @param \RealtimeRegister\Model\DnsRecord[]|null $defaultRecords The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
      *
      * @return $this
      */
-    public function setDefaultRecords(array $defaultRecords): static
+    public function setDefaultRecords(?array $defaultRecords): static
     {
         if ($defaultRecords === null) {
-            throw new InvalidArgumentException('defaultRecords of ' . static::$openAPIModelName . ' cannot be null');
+            // unset: left out of what is sent
+            $this->container['defaultRecords'] = null;
+            return $this;
         }
         $this->container['defaultRecords'] = $defaultRecords;
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -75,6 +75,16 @@ final class RegistryAccountFilter
     public static function sendErrpNotifications(): BooleanField
     {
         return new BooleanField('sendErrpNotifications', self::class);
+    }
+
+    /**
+     * `showRdapReseller`, a boolean. The listing can also order by it.
+     *
+     * @return BooleanField<RegistryAccountFilter>
+     */
+    public static function showRdapReseller(): BooleanField
+    {
+        return new BooleanField('showRdapReseller', self::class);
     }
 
     /**

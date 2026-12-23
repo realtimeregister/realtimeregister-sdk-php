@@ -542,6 +542,7 @@ lib/Model/ValidateContactCommand.php
 lib/Model/ValidateContactNotification.php
 lib/Model/ValidateContactNotificationPayload.php
 lib/Model/ValidateContactProcess.php
+lib/Model/ValidateContactVerificationCommand.php
 lib/Model/ValidationCategoriesList.php
 lib/Model/ValidationCategory.php
 lib/Model/ValidationCategoryFields.php

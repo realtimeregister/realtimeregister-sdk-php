@@ -1,6 +1,6 @@
 <?php
 /**
- * Realtime Register api client for php - api version 2.18.0.
+ * Realtime Register api client for php - api version 2.18.1.
  *
  * Generated from the api's OpenAPI document; a change made here is lost when it is generated again.
  */
@@ -42,6 +42,7 @@ class SparseRegistryAccount implements ModelInterface, JsonSerializable
         'loginName' => 'string',
         'sendWdrpNotifications' => 'bool',
         'sendErrpNotifications' => 'bool',
+        'showRdapReseller' => 'bool',
         'tlds' => 'string[]',
         'ianaId' => 'int',
         'registrarIdentifier' => 'string',
@@ -65,6 +66,7 @@ class SparseRegistryAccount implements ModelInterface, JsonSerializable
         'loginName' => null,
         'sendWdrpNotifications' => null,
         'sendErrpNotifications' => null,
+        'showRdapReseller' => null,
         'tlds' => null,
         'ianaId' => 'int32',
         'registrarIdentifier' => null,
@@ -88,6 +90,7 @@ class SparseRegistryAccount implements ModelInterface, JsonSerializable
         'loginName' => false,
         'sendWdrpNotifications' => false,
         'sendErrpNotifications' => false,
+        'showRdapReseller' => false,
         'tlds' => false,
         'ianaId' => false,
         'registrarIdentifier' => false,
@@ -226,6 +229,7 @@ class SparseRegistryAccount implements ModelInterface, JsonSerializable
         'loginName' => 'loginName',
         'sendWdrpNotifications' => 'sendWdrpNotifications',
         'sendErrpNotifications' => 'sendErrpNotifications',
+        'showRdapReseller' => 'showRdapReseller',
         'tlds' => 'tlds',
         'ianaId' => 'ianaId',
         'registrarIdentifier' => 'registrarIdentifier',
@@ -249,6 +253,7 @@ class SparseRegistryAccount implements ModelInterface, JsonSerializable
         'loginName' => 'setLoginName',
         'sendWdrpNotifications' => 'setSendWdrpNotifications',
         'sendErrpNotifications' => 'setSendErrpNotifications',
+        'showRdapReseller' => 'setShowRdapReseller',
         'tlds' => 'setTlds',
         'ianaId' => 'setIanaId',
         'registrarIdentifier' => 'setRegistrarIdentifier',
@@ -272,6 +277,7 @@ class SparseRegistryAccount implements ModelInterface, JsonSerializable
         'loginName' => 'getLoginName',
         'sendWdrpNotifications' => 'getSendWdrpNotifications',
         'sendErrpNotifications' => 'getSendErrpNotifications',
+        'showRdapReseller' => 'getShowRdapReseller',
         'tlds' => 'getTlds',
         'ianaId' => 'getIanaId',
         'registrarIdentifier' => 'getRegistrarIdentifier',
@@ -343,6 +349,7 @@ class SparseRegistryAccount implements ModelInterface, JsonSerializable
      * @param string|null $loginName The login name to the registry
      * @param bool|null $sendWdrpNotifications Whether or not WDRP or equivalent notifications are enabled
      * @param bool|null $sendErrpNotifications Whether or not ERRP or equivalent notifications are enabled
+     * @param bool|null $showRdapReseller Whether or not the reseller is shown in RDAP responses
      * @param string[]|null $tlds The TLDs activated on this account
      * @param int|null $ianaId IANA ID of the registrar, only for gTLD registries
      * @param string|null $registrarIdentifier Identifier of the registrar at the registry, when different from the loginName
@@ -360,6 +367,7 @@ class SparseRegistryAccount implements ModelInterface, JsonSerializable
         ?string $loginName = null,
         ?bool $sendWdrpNotifications = null,
         ?bool $sendErrpNotifications = null,
+        ?bool $showRdapReseller = null,
         ?array $tlds = null,
         ?int $ianaId = null,
         ?string $registrarIdentifier = null,
@@ -378,6 +386,7 @@ class SparseRegistryAccount implements ModelInterface, JsonSerializable
         $this->container['loginName'] ??= null;
         $this->container['sendWdrpNotifications'] ??= null;
         $this->container['sendErrpNotifications'] ??= null;
+        $this->container['showRdapReseller'] ??= null;
         $this->container['tlds'] ??= null;
         $this->container['ianaId'] ??= null;
         $this->container['registrarIdentifier'] ??= null;
@@ -400,6 +409,9 @@ class SparseRegistryAccount implements ModelInterface, JsonSerializable
         }
         if ($sendErrpNotifications !== null) {
             $this->setSendErrpNotifications($sendErrpNotifications);
+        }
+        if ($showRdapReseller !== null) {
+            $this->setShowRdapReseller($showRdapReseller);
         }
         if ($tlds !== null) {
             $this->setTlds($tlds);
@@ -557,6 +569,37 @@ class SparseRegistryAccount implements ModelInterface, JsonSerializable
             return $this;
         }
         $this->container['sendErrpNotifications'] = $sendErrpNotifications;
+
+        return $this;
+    }
+
+    /**
+     * Whether or not the reseller is shown in RDAP responses
+     *
+     * @return bool|null
+     */
+    public function getShowRdapReseller(): ?bool
+    {
+        
+        return $this->container['showRdapReseller'];
+        
+    }
+
+    /**
+     * Sets showRdapReseller; null unsets it, and it is not sent.
+     *
+     * @param bool|null $showRdapReseller Whether or not the reseller is shown in RDAP responses
+     *
+     * @return $this
+     */
+    public function setShowRdapReseller(?bool $showRdapReseller): static
+    {
+        if ($showRdapReseller === null) {
+            // unset: left out of what is sent
+            $this->container['showRdapReseller'] = null;
+            return $this;
+        }
+        $this->container['showRdapReseller'] = $showRdapReseller;
 
         return $this;
     }

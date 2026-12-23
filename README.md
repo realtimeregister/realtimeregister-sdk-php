@@ -3,7 +3,7 @@
 The PHP client for the [Realtime Register API](https://realtimeregister.com/docs/api/): domains, DNS, SSL
 certificates, contacts and the rest of it. PHP 8.3 or later.
 
-- API version: 2.18.0
+- API version: 2.18.1
 
 > **Using `realtimeregister/realtimeregister-php`?** That is the current client, at 1.x, from
 > <https://github.com/realtimeregister/realtimeregister-php>; it stays on Packagist, and this
@@ -16,7 +16,7 @@ certificates, contacts and the rest of it. PHP 8.3 or later.
 
 > **Beta.** This is a 0.x version: its surface can still change from one minor version to the
 > next. Pin the minor: composer records a caret constraint, which below 1.0 stops at the next
-> minor, so `^0.1.1` takes patch releases only.
+> minor, so `^0.1.2` takes patch releases only.
 
 From [Packagist](https://packagist.org/packages/realtimeregister/realtimeregister):
 
